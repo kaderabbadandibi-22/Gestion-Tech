@@ -1,14 +1,14 @@
 {
-  "name": "TECH-PLACE Gestion",
-  "short_name": "TECH-PLACE",
-  "description": "Gestion commerciale : caisse, factures, stock, achats, personnel et finances sur Google Sheets.",
+  "name": "My Shop",
+  "short_name": "My Shop",
+  "description": "Gestion interne : caisse, factures, stock, achats, personnel et finances sur Google Sheets.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f3f5fa",
-  "theme_color": "#25234d",
+  "theme_color": "#25282e",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
