@@ -1,7 +1,7 @@
 // My Shop · Seuls les fichiers publics de cette installation sont conservés.
 const scope = self.registration.scope
 const prefix = 'my-shop:' + scope + ':'
-const cacheName = prefix + 'unique-01'
+const cacheName = prefix + 'pilotage-01'
 const assets = ['index.html','config.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon.png'].map(path=>new URL(path,scope).href)
 self.addEventListener('install', event => event.waitUntil((async()=>{
  const cache = await caches.open(cacheName)

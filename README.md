@@ -3,10 +3,10 @@
 ## Mise à jour du registre multi-entreprises existant
 
 1. Testez d’abord sur un environnement isolé. Sauvegardez les classeurs, le script et ses propriétés en privé. Terminez les saisies, puis fermez les onglets clients.
-2. Gardez le même classeur central et le même projet Apps Script. Remplacez Code.gs, Plateforme.gs, Index.html et Console.html. Conservez les propriétés et le déclencheur veille_. Aucun import ni installation supplémentaire.
+2. Gardez le même classeur et le même projet. Après sauvegarde, remplacez Code.gs et Index.html par les deux fichiers du dossier apps-script. Retirez les anciens Plateforme.gs et Console.html après avoir fait une copie privée. Conservez toutes les propriétés, les onglets et le déclencheur veille_.
 3. Dans Déployer → Gérer les déploiements, modifiez le déploiement actif et sélectionnez une nouvelle version. Vérifiez l’URL /exec dans config.js. Republiez ensemble les fichiers publics indiqués à l’étape 7 ci-dessous. Rechargez le classeur et le site. Retirez les déploiements obsolètes après vérification.
 4. Vérifiez la reprise des comptes, l’enregistrement, les exports et l’historique. Les anciennes dates et clés commerciales sont ignorées. Les suspensions manuelles restent applicables. Relisez les anciennes annonces et effacez celles devenues obsolètes.
-5. Dans Pilotage TECH-PLACE → Ventes, enregistrez le prix réellement reçu une seule fois par entreprise. La création publique d’un espace reste ouverte après vérification de l’e-mail. Le registre ne contrôle pas l’accès. Organisez la vente séparément. Ne ressaisissez pas les montants déjà comptabilisés.
+5. Dans Administration de la plateforme → Ventes, enregistrez un seul achat par structure. Les structures existantes restent actives sauf suspension. Les nouvelles commencent par 14 jours modifiables pour les inscriptions futures, puis passent en lecture seule. Seules une vente ou une gratuité activent le nouvel espace. Une suspension reste indépendante.
 
 Ne publiez jamais cette archive complète sur GitHub.
 
@@ -14,9 +14,9 @@ Ne publiez jamais cette archive complète sur GitHub.
 
 1. Gardez une copie privée de l’ancienne installation, de son script et du classeur. Exportez le JSON depuis Sauvegardes. Notez l’adresse exacte de l’administrateur et le nom de la structure.
 2. Depuis un compte Google dédié à TECH-PLACE, avec validation en deux étapes, créez un classeur privé VIDE. Ne le partagez avec aucun client. Réglez le fuseau horaire du classeur et du projet sur Africa/Niamey.
-3. Dans Extensions → Apps Script, utilisez V8. Remplacez Code.gs et créez Plateforme.gs. Ajoutez les fichiers HTML Index et Console. Copiez les quatre fichiers correspondants du dossier apps-script. Gardez les majuscules. Supprimez tout ancien code de démonstration du projet neuf.
+3. Ouvrez Extensions → Apps Script. Gardez V8 et copiez Code.gs et le HTML Index depuis apps-script. Le fichier public index.html est différent.
 4. Exécutez installerMyShop_ depuis l’éditeur ou rechargez le classeur puis My Shop → Installer My Shop. Autorisez l’accès à Sheets, aux déclencheurs et à l’envoi de courrier. Vérifiez les onglets Activité, Paiements, Assistance, Dépenses et le déclencheur veille_ toutes les 15 minutes. Le compte qui installe devient l’opérateur. Le contact de support n’est pas un identifiant de connexion privilégié.
-5. Depuis le classeur, ouvrez My Shop → Pilotage TECH-PLACE. L’onglet Ventes enregistre les achats uniques en FCFA. Les annonces sont visibles par toutes les entreprises.
+5. Après déploiement, choisissez Administration de la plateforme sous Connexion. Première connexion ou récupération envoie un code à l’adresse du compte Google installateur (propriété OPERATEUR) ou de l’assistant autorisé. Le mot de passe de pilotage doit être distinct. Consultez My-Shop-Acces.pdf.
 6. Déployez le script comme Application Web exécutée par le propriétaire. L’accès « Tout le monde » est nécessaire pour l’inscription publique sans compte Google. Faites cette opération d’abord sur un projet de recette sans données réelles. Copiez le lien HTTPS terminé par /exec. Le portail ne nécessite pas de partager les classeurs. Lors des mises à jour suivantes, publiez une nouvelle version du même déploiement.
 7. Renseignez window.TP_API dans config.js avec cette URL. Publiez uniquement index.html, config.js, sw.js, manifest.webmanifest, .nojekyll et icons/ à la racine du site GitHub Pages. Utilisez une origine dédiée. Gardez le répertoire apps-script et le reste de l’archive privés. Ne modifiez pas les scripts intégrés du HTML sans recalculer les empreintes CSP. Changez le numéro du cache dans sw.js à chaque publication.
 8. Testez les deux parcours depuis le même lien sur deux appareils. Pour une nouvelle entreprise, fournissez un numéro international unique et vérifiez le code envoyé par e-mail. Conservez immédiatement l’identifiant affiché sur l’accueil. Un espace de données se crée dans le Drive du déployeur. Les onglets métier sont créés au premier enregistrement. L’assistance utilise tech.place.niger@gmail.com. Les courriels automatiques partent du compte du déploiement.
@@ -44,3 +44,7 @@ La vérification du téléphone porte sur le format et l’unicité. Aucun SMS n
 Cette version est prévue pour un pilote. Les limites de stockage des propriétés du script, l’envoi de courriers et les écritures sérialisées sont partagés entre les entreprises. La lecture du registre et la surveillance périodique coûtent davantage avec le volume. Les écritures réparties entre feuilles et propriétés ne sont pas transactionnelles. Avant diffusion publique, prévoir tests de charge, contrôle indépendant des permissions, protection contre les inscriptions automatisées, plan de reprise, vérification juridique et procédures de suppression et de restitution des données. Ne supprimez pas les propriétés du projet, y compris MS_KEY, ni les onglets techniques. Le JSON métier ne restaure pas le registre central. Sauvegardez séparément ce registre et les propriétés du script dans un environnement protégé.
 
 Références techniques : https://developers.google.com/apps-script/guides/web et https://developers.google.com/apps-script/guides/services/quotas
+
+## Relation client
+
+Les accords et dates de dernier contact sont propres au classeur de chaque structure, dans _Contacts. Sauvegardez cette feuille séparément du JSON et vérifiez les accords et numéros après restauration. Le suivi des refus est manuel. Une relance se base sur les factures enregistrées. Les options de partage demandent une validation par le collaborateur.
